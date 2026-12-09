@@ -1,0 +1,304 @@
+/*
+ * layout.css — Application shell, sidebar and main content layout
+ *
+ * Implements a fixed-width sidebar on the left and a scrollable main
+ * content area that fills the remaining width.  The whole shell is a
+ * flex row; the sidebar does not scroll independently.
+ *
+ * Design reference: design.md §6.1 (Desktop Window), §6.2 (Sidebar),
+ *                   §6.3 (Subject Dashboard)
+ */
+
+
+/* ── Reset and base ───────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-stack);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+
+  /* Prevent text size adjustment when rotating on small screens */
+  -webkit-text-size-adjust: 100%;
+
+  /* Smooth color transitions when switching themes */
+  transition: background-color var(--transition-base),
+              color var(--transition-base);
+}
+
+
+/* ── App shell ────────────────────────────────────────────────────────── */
+
+/*
+ * #app is the outermost flex container.
+ * It fills the full viewport and divides into sidebar + main.
+ */
+#app {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden; /* each child manages its own scrolling */
+}
+
+/*
+ * Loading overlay shown until the pywebview bridge is ready.
+ * app.js removes the 'is-loading' class from #app once ready.
+ */
+#app.is-loading #sidebar,
+#app.is-loading #main-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-screen {
+  display: none; /* hidden by default */
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+#app.is-loading #loading-screen {
+  display: flex;
+}
+
+
+/* ── Sidebar ──────────────────────────────────────────────────────────── */
+
+#sidebar {
+  /* Fixed width; does not shrink */
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border-sidebar);
+
+  padding-top: var(--sidebar-padding-top);
+  padding-bottom: var(--space-5);
+
+  /* The sidebar itself does not scroll; content inside may */
+  overflow: hidden;
+
+  transition: background-color var(--transition-base);
+}
+
+/* ── Sidebar: branding area ───────────────────────────────────────────── */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--sidebar-padding-x) var(--space-6);
+  text-decoration: none;
+}
+
+/*
+ * Logo mark — a rounded square with the brand accent colour.
+ * Uses a pure-CSS compass star glyph; no external image required.
+ */
+.sidebar-brand__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-cream);
+  font-size: 18px;
+  line-height: 1;
+  /* prevents shrinking in flex container */
+  flex-shrink: 0;
+  transition: background-color var(--transition-base);
+}
+
+.sidebar-brand__name {
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary);
+  /* Prevent text from wrapping */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition-base);
+}
+
+/* ── Sidebar: navigation ──────────────────────────────────────────────── */
+
+.sidebar-nav {
+  flex: 1;
+  list-style: none;
+  padding: 0 var(--sidebar-padding-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/*
+ * Each nav item is a list element containing either an <a> or a <button>.
+ * We style the inner element so the focus ring appears on the correct element.
+ */
+.nav-item {
+  display: flex;
+}
+
+.nav-item__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);       /* 12px gap between icon and label */
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-stack);
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-medium);
+
+  transition: background-color var(--transition-fast),
+              color var(--transition-fast);
+
+  /* Prevent text wrapping */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-item__link:hover {
+  background-color: var(--color-nav-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* Active state: filled background + contrasting text */
+.nav-item__link.is-active {
+  background-color: var(--color-nav-bg-active);
+  color: var(--color-nav-text-active);
+}
+
+.nav-item__icon {
+  font-size: 18px;
+  line-height: 1;
+  /* Prevent icon from shrinking */
+  flex-shrink: 0;
+  width: 20px;              /* fixed width keeps labels aligned */
+  text-align: center;
+}
+
+.nav-item__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Sidebar: bottom section ──────────────────────────────────────────── */
+
+/*
+ * Settings is visually separated from primary nav items by being pushed to
+ * the bottom of the sidebar with auto margin.
+ */
+.sidebar-bottom {
+  padding: 0 var(--sidebar-padding-x);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+
+  /* Thin top border to visually separate settings from main nav */
+  border-top: 1px solid var(--color-border-sidebar);
+  padding-top: var(--space-4);
+}
+
+
+/* ── Main content area ────────────────────────────────────────────────── */
+
+#main-content {
+  flex: 1;
+  overflow-y: auto;         /* scroll only the content, not the sidebar */
+  padding: var(--main-padding);
+
+  /* Smooth scroll when navigating between sections */
+  scroll-behavior: smooth;
+
+  transition: background-color var(--transition-base);
+}
+
+/* ── Page heading ─────────────────────────────────────────────────────── */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.page-title {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+.section-heading {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.empty-state__icon {
+  font-size: 48px;
+  opacity: 0.35;
+}
+
+.empty-state__title {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.empty-state__message {
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+  max-width: 320px;
+}

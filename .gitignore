@@ -1,0 +1,49 @@
+# Python virtual environment
+.venv/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller build output
+build/
+dist/
+
+# SQLite runtime database
+*.db
+
+# macOS metadata
+.DS_Store
+
+# IDE and editor folders
+.idea/
+.vscode/
+
+# Personal documents
+/How to avoid wasting credits.png
+/how to provide context.png
+/kiro IDE shortcuts.png
+/SemPal Board
+/Untitled.rtf
+/SemPilot_Product_Blueprint.pdf
+
+# Development files
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Databases and secrets
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# Build files
+build/
+dist/

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemPilot</title>
+
+  <!--
+    All assets are local — no CDN, no remote fonts, no external scripts.
+    Required for fully offline operation (design.md §6.1).
+
+    Load order:
+      1. variables.css  → CSS custom properties (must be first)
+      2. themes.css     → dark/light/system overrides
+      3. layout.css     → sidebar + main content shell
+      4. components.css → buttons, cards, badges, indicators
+  -->
+  <link rel="stylesheet" href="styles/variables.css" />
+  <link rel="stylesheet" href="styles/themes.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+
+<body>
+
+  <!--
+    #app — application shell.
+
+    'is-loading' class is added by default and removed by app.js once the
+    pywebview bridge is ready.  While loading, the sidebar and main content
+    are hidden and the loading screen is shown instead.
+  -->
+  <div id="app" class="is-loading">
+
+    <!-- Loading screen: visible only while bridge is initialising ─────── -->
+    <div id="loading-screen" role="status" aria-label="Loading SemPilot">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Starting SemPilot…</span>
+    </div>
+
+
+    <!-- Sidebar ────────────────────────────────────────────────────────── -->
+    <aside id="sidebar" aria-label="Main navigation">
+
+      <!--
+        Branding — logo mark + application name.
+        Wrapped in an anchor for future navigation to the dashboard.
+      -->
+      <a href="#" class="sidebar-brand" data-view="dashboard" aria-label="SemPilot — go to dashboard">
+        <!--
+          Logo mark: a rounded square with a compass-star glyph.
+          Pure CSS — no external image file needed.
+        -->
+        <span class="sidebar-brand__icon" aria-hidden="true">✦</span>
+        <span class="sidebar-brand__name">SemPilot</span>
+      </a>
+
+      <!--
+        Primary navigation items.
+        Only implemented destinations are shown; unimplemented ones
+        (Activity, Archive) are hidden per design.md §6.2.
+      -->
+      <ul class="sidebar-nav" role="list" aria-label="Primary navigation">
+
+        <!-- Subjects — the main view, active by default -->
+        <li class="nav-item">
+          <a href="#" class="nav-item__link is-active" data-view="dashboard" aria-current="page">
+            <span class="nav-item__icon" aria-hidden="true">📚</span>
+            <span class="nav-item__label">Subjects</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <!--
+        Bottom section: Settings is separated from primary nav items
+        by a thin top border (see layout.css .sidebar-bottom).
+      -->
+      <ul class="sidebar-bottom" role="list" aria-label="Secondary navigation">
+
+        <li class="nav-item">
+          <a href="#" class="nav-item__link" data-view="settings">
+            <span class="nav-item__icon" aria-hidden="true">⚙️</span>
+            <span class="nav-item__label">Settings</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </aside><!-- /sidebar -->
+
+
+    <!-- Main content ───────────────────────────────────────────────────── -->
+    <main id="main-content" aria-label="Main content">
+
+      <!-- Page header: title + primary action -->
+      <header class="page-header">
+        <h1 class="page-title">Your subjects</h1>
+
+        <!--
+          Add Subject button — primary action.
+          Disabled in this task; functionality added in Task 5.
+        -->
+        <button class="btn btn--primary" disabled aria-disabled="true">
+          + Add Subject
+        </button>
+      </header>
+
+      <!--
+        Empty state — shown when no subjects exist.
+        This is the correct initial state per requirements.md §3.2.
+        The subject list will replace this section in Task 5.
+      -->
+      <section class="empty-state" aria-label="No subjects yet">
+        <div class="empty-state__icon" aria-hidden="true">🎓</div>
+        <h2 class="empty-state__title">No subjects yet</h2>
+        <p class="empty-state__message">
+          Add your first subject to start tracking your exam readiness.
+        </p>
+        <button class="btn btn--secondary" disabled aria-disabled="true">
+          Add your first subject
+        </button>
+      </section>
+
+    </main><!-- /main-content -->
+
+  </div><!-- /#app -->
+
+  <!--
+    app.js — application initialisation script.
+    Loaded at the bottom of <body> so the DOM is ready when it runs.
+  -->
+  <script src="scripts/app.js"></script>
+
+</body>
+
+</html>

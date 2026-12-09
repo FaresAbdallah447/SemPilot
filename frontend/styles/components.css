@@ -1,0 +1,324 @@
+/*
+ * components.css — Reusable UI components for SemPilot
+ *
+ * Contains: buttons, subject cards, badges, circular readiness indicators,
+ * and status/feedback elements.
+ *
+ * All colours reference the CSS custom properties from variables.css so they
+ * automatically respond to light/dark theme switches.
+ *
+ * Design reference: design.md §5 (Brand Colours), §6.3–6.6 (UI Components)
+ */
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Base button reset — applied to every button variant.
+ * Individual variants extend these base rules.
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+
+  font-family: var(--font-stack);
+  font-size: var(--font-size-body);
+  /* 14px */
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Primary button — Forest Green / Sage Green background */
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-cream);
+  border-color: transparent;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 2px 8px rgba(40, 92, 64, 0.25);
+}
+
+/* In dark mode the shadow uses a neutral tint to avoid green-on-green */
+:root[data-theme="dark"] .btn--primary:hover:not(:disabled) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn--primary:hover:not(:disabled) {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Secondary button — transparent with a coloured border */
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-nav-bg-hover);
+}
+
+/* Disabled state for all buttons */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.40;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Focus ring for keyboard navigation */
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Small size modifier */
+.btn--sm {
+  padding: 7px 14px;
+  font-size: var(--font-size-label);
+  /* 13px */
+}
+
+/* Icon-only button (square) */
+.btn--icon {
+  padding: 10px;
+  aspect-ratio: 1;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   CARDS
+   ════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Base card — white (light) / #1C2320 (dark) rounded container with
+ * a subtle shadow.  Used for subject cards and other content blocks.
+ *
+ * Design reference: design.md §6.3 (Subject Dashboard cards)
+ */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+
+  transition: background-color var(--transition-base),
+    box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Clickable card (e.g. subject card) */
+.card--interactive {
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
+.card--interactive:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   BADGES
+   ════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Small inline label — used for subject metadata such as ECTS credits
+ * or difficulty rating.
+ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge--default {
+  background-color: var(--color-nav-bg-hover);
+  color: var(--color-text-secondary);
+}
+
+.badge--accent {
+  background-color: var(--color-accent);
+  color: var(--color-cream);
+}
+
+.badge--amber {
+  background-color: rgba(229, 163, 77, 0.15);
+  color: var(--color-amber);
+}
+
+.badge--purple {
+  background-color: rgba(148, 115, 180, 0.15);
+  color: var(--color-bonus-purple);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   CIRCULAR READINESS INDICATOR
+   ════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * SVG-based circular progress ring.
+ *
+ * Usage:
+ *   <div class="readiness-ring" aria-label="72% ready">
+ *     <svg viewBox="0 0 44 44" class="readiness-ring__svg">
+ *       <circle class="readiness-ring__track" cx="22" cy="22" r="18"/>
+ *       <circle class="readiness-ring__fill"  cx="22" cy="22" r="18"
+ *               style="--pct: 0.72;"/>
+ *     </svg>
+ *     <span class="readiness-ring__label">72%</span>
+ *   </div>
+ *
+ * The --pct custom property (0.0–1.0) controls how much of the ring is filled.
+ * JavaScript sets it via element.style.setProperty('--pct', value).
+ */
+
+.readiness-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.readiness-ring__svg {
+  display: block;
+  /* Default display size; override with width/height on the element */
+  width: 56px;
+  height: 56px;
+  /* Start the arc at the top of the circle */
+  transform: rotate(-90deg);
+}
+
+/* Track (unfilled background ring) */
+.readiness-ring__track {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 3.5;
+}
+
+/* Fill (progress arc) */
+.readiness-ring__fill {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+
+  /*
+   * SVG circle circumference = 2 * π * r ≈ 2 * 3.14159 * 18 ≈ 113.1
+   * stroke-dasharray = circumference
+   * stroke-dashoffset = circumference * (1 - --pct)
+   */
+  --circumference: 113.097;
+  stroke-dasharray: var(--circumference);
+  stroke-dashoffset: calc(var(--circumference) * (1 - var(--pct, 0)));
+
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+/* Percentage label overlaid on the ring */
+.readiness-ring__label {
+  position: absolute;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  /* Cancel the SVG rotation so the text reads upright */
+  pointer-events: none;
+}
+
+/* Larger ring variant for the subject workspace header */
+.readiness-ring--lg .readiness-ring__svg {
+  width: 96px;
+  height: 96px;
+}
+
+.readiness-ring--lg .readiness-ring__track,
+.readiness-ring--lg .readiness-ring__fill {
+  stroke-width: 5;
+}
+
+.readiness-ring--lg .readiness-ring__label {
+  font-size: 20px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   STATUS / FEEDBACK
+   ════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Inline status message box — shown in the initial loading state before
+ * the pywebview bridge is ready.
+ */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+  background-color: var(--color-nav-bg-hover);
+}
+
+.status-banner--success {
+  background-color: rgba(40, 92, 64, 0.10);
+  color: var(--color-forest-green);
+}
+
+.status-banner--error {
+  background-color: rgba(229, 163, 77, 0.12);
+  color: var(--color-amber);
+}
+
+/* ── Loading spinner (pure CSS) ───────────────────────────────────────── */
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

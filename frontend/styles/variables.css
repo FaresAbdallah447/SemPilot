@@ -1,0 +1,101 @@
+/*
+ * variables.css — CSS custom properties for SemPilot
+ *
+ * Defines the brand colours, spacing scale, border radii, typography,
+ * and shadows that every other stylesheet imports via cascade.
+ *
+ * All values here are the LIGHT theme defaults. Dark overrides live in
+ * themes.css so they never bleed into this file.
+ *
+ * Design reference: design.md §5 (Brand Colours), §6.1 (Layout)
+ */
+
+:root {
+
+  /* ── Brand colours ────────────────────────────────────────────── */
+  --color-forest-green:  #285C40;
+  --color-sage-green:    #88B99A;
+  --color-cream:         #F5F6F2;
+  --color-charcoal:      #141916;
+  --color-amber:         #E5A34D;
+  --color-bonus-purple:  #9473B4;
+
+  /* ── Semantic colour tokens (light theme) ─────────────────────── */
+  /* Background layers */
+  --color-bg:            var(--color-cream);
+  --color-bg-sidebar:    #FFFFFF;
+  --color-bg-card:       #FFFFFF;
+
+  /* Text */
+  --color-text-primary:  var(--color-charcoal);
+  --color-text-secondary: #4A5551;
+  --color-text-muted:    #8A9690;
+
+  /* Primary accent */
+  --color-accent:        var(--color-forest-green);
+  --color-accent-hover:  #1e4530;
+
+  /* Sidebar nav item states */
+  --color-nav-bg-active:    var(--color-forest-green);
+  --color-nav-text-active:  var(--color-cream);
+  --color-nav-bg-hover:     rgba(40, 92, 64, 0.06);
+
+  /* Borders */
+  --color-border:        rgba(20, 25, 22, 0.10);
+  --color-border-sidebar: rgba(20, 25, 22, 0.09);
+
+  /* Shadows */
+  --shadow-card:         0 2px 12px rgba(20, 25, 22, 0.07);
+  --shadow-card-hover:   0 4px 20px rgba(20, 25, 22, 0.12);
+
+  /* ── Spacing scale (base-8) ───────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ── Border radius scale ──────────────────────────────────────── */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── Typography ───────────────────────────────────────────────── */
+  --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Font sizes */
+  --font-size-page-title:    24px;
+  --font-size-section:       18px;
+  --font-size-card-title:    15px;
+  --font-size-body:          14px;
+  --font-size-label:         13px;
+  --font-size-nav:           14px;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+  /* Line height and letter spacing */
+  --line-height-base:    1.5;
+  --letter-spacing-heading: -0.3px;
+
+  /* ── Sidebar dimensions ───────────────────────────────────────── */
+  --sidebar-width:       220px;
+  --sidebar-padding-x:  var(--space-3);   /* 12px */
+  --sidebar-padding-top: var(--space-5);  /* 24px */
+
+  /* ── Main content area ────────────────────────────────────────── */
+  --main-padding:        var(--space-6);  /* 32px */
+
+  /* ── Transition defaults ──────────────────────────────────────── */
+  --transition-fast:     0.15s ease;
+  --transition-base:     0.2s ease;
+
+}

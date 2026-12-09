@@ -1,0 +1,113 @@
+/*
+ * themes.css — Light, dark and system appearance for SemPilot
+ *
+ * The base token values in variables.css define the LIGHT theme.
+ * This file overrides those tokens for dark mode.
+ *
+ * System appearance (the default) is handled by the prefers-color-scheme
+ * media query below.  Manual overrides are applied by app.js adding a
+ * data-theme attribute to <html>:
+ *
+ *   data-theme="light"  → forces light regardless of OS setting
+ *   data-theme="dark"   → forces dark regardless of OS setting
+ *   (absent)            → system preference via media query
+ *
+ * Design reference: design.md §7 (Appearance System)
+ */
+
+
+/* ── Dark theme token overrides ───────────────────────────────────────── */
+
+/*
+ * Applied when the user explicitly selects dark mode,
+ * OR when the OS is in dark mode and no manual override is set.
+ */
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+}
+
+/* Define the dark values in a reusable block via a selector group */
+:root[data-theme="dark"] {
+  --color-bg:              var(--color-charcoal);
+  --color-bg-sidebar:      #1C2320;
+  --color-bg-card:         #1C2320;
+
+  --color-text-primary:    var(--color-cream);
+  --color-text-secondary:  #A8B5B0;
+  --color-text-muted:      #6A7E76;
+
+  --color-accent:          var(--color-sage-green);
+  --color-accent-hover:    #A6CCBA;
+
+  --color-nav-bg-active:   var(--color-sage-green);
+  --color-nav-text-active: var(--color-charcoal);
+  --color-nav-bg-hover:    rgba(136, 185, 154, 0.08);
+
+  --color-border:          rgba(245, 246, 242, 0.08);
+  --color-border-sidebar:  rgba(245, 246, 242, 0.07);
+
+  --shadow-card:           0 2px 12px rgba(0, 0, 0, 0.30);
+  --shadow-card-hover:     0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * System preference: dark.
+ * Only applies when no data-theme attribute is present on <html>,
+ * i.e. the user has not manually overridden the preference.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --color-bg:              var(--color-charcoal);
+    --color-bg-sidebar:      #1C2320;
+    --color-bg-card:         #1C2320;
+
+    --color-text-primary:    var(--color-cream);
+    --color-text-secondary:  #A8B5B0;
+    --color-text-muted:      #6A7E76;
+
+    --color-accent:          var(--color-sage-green);
+    --color-accent-hover:    #A6CCBA;
+
+    --color-nav-bg-active:   var(--color-sage-green);
+    --color-nav-text-active: var(--color-charcoal);
+    --color-nav-bg-hover:    rgba(136, 185, 154, 0.08);
+
+    --color-border:          rgba(245, 246, 242, 0.08);
+    --color-border-sidebar:  rgba(245, 246, 242, 0.07);
+
+    --shadow-card:           0 2px 12px rgba(0, 0, 0, 0.30);
+    --shadow-card-hover:     0 4px 20px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Force light when the user has explicitly chosen it.
+ * Re-state the light defaults so dark-media overrides cannot bleed through.
+ */
+:root[data-theme="light"] {
+  --color-bg:              var(--color-cream);
+  --color-bg-sidebar:      #FFFFFF;
+  --color-bg-card:         #FFFFFF;
+
+  --color-text-primary:    var(--color-charcoal);
+  --color-text-secondary:  #4A5551;
+  --color-text-muted:      #8A9690;
+
+  --color-accent:          var(--color-forest-green);
+  --color-accent-hover:    #1e4530;
+
+  --color-nav-bg-active:   var(--color-forest-green);
+  --color-nav-text-active: var(--color-cream);
+  --color-nav-bg-hover:    rgba(40, 92, 64, 0.06);
+
+  --color-border:          rgba(20, 25, 22, 0.10);
+  --color-border-sidebar:  rgba(20, 25, 22, 0.09);
+
+  --shadow-card:           0 2px 12px rgba(20, 25, 22, 0.07);
+  --shadow-card-hover:     0 4px 20px rgba(20, 25, 22, 0.12);
+
+  color-scheme: light;
+}

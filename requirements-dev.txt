@@ -1,0 +1,6 @@
+# Development dependencies (not needed in production)
+# Install with: pip install -r requirements-dev.txt
+#
+# Examples of what goes here:
+#   pytest        — test runner
+#   pytest-cov    — code coverage reports

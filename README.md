@@ -41,17 +41,5 @@ Built using Kiro's spec-driven development workflow, with structured requirement
 
 Version 0.1 — In active development.
 
-Initially targeting macOS, with potential cross-platform support in future versions.
+Initially targeting macOS
 
-## Future Plans
-
-- AI-powered study guidance
-- Intelligent preparation recommendations
-- Study streaks and activity tracking
-- Desktop widgets
-- Mobile application
-- Cloud synchronization
-
-## Author
-
-Fares Abdallah
